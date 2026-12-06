@@ -10,9 +10,12 @@ _quarto:
           - '//w:tc[w:p//w:t[contains(., "Ends with text.")]]/w:p[not(following-sibling::*)][.//w:t[contains(., "Ends with text.")]]'
           - '//w:tc[w:p//w:t[contains(., "Ends with a list.")]]/w:p[not(following-sibling::*)][.//w:t[contains(., "last item")]]'
           - '//w:tc[w:p//w:t[contains(., "Ends with code.")]]/w:p[not(following-sibling::*)][.//w:t[contains(., "last_line")]]'
+          - '//w:tc[w:p//w:t[contains(., "Simple ends with text.")]]/w:p[not(following-sibling::*)][.//w:t[contains(., "Simple ends with text.")]]'
           # a table is followed by an empty paragraph
           - '//w:tc[w:p//w:t[contains(., "Ends with a table.")]][w:tbl]/w:p[not(following-sibling::*)][not(.//w:t)]'
           - '//w:tc[w:p//w:t[contains(., "Ends with a table inside a list.")]][w:tbl]/w:p[not(following-sibling::*)][not(.//w:t)]'
+          - '//w:tc[w:p//w:t[contains(., "Simple ends with a table.")]][w:tbl]/w:p[not(following-sibling::*)][not(.//w:t)]'
+          - '//w:tc[w:p//w:t[contains(., "Minimal ends with a table.")]][w:tbl]/w:p[not(following-sibling::*)][not(.//w:t)]'
           # so is a callout without content
           - '//w:tr[preceding-sibling::w:tr[1]//w:t[contains(., "Empty callout")]]/w:tc/w:p[not(following-sibling::*)][not(.//w:t)]'
         -
@@ -20,7 +23,7 @@ _quarto:
           - '//w:tc/w:tbl[not(following-sibling::*)]'
 ---
 
-In `docx`, a callout is a table and its content goes in a table cell. A table cell has to end with a paragraph, so an empty one is added after the content (#6357). It was added to every callout with the default appearance, and it showed as an empty line when the content already ended with a paragraph. It is now added only when the content does not end with a paragraph.
+In `docx`, a callout is a table and its content goes in a table cell. A table cell has to end with a paragraph, so an empty one is added after the content (#6357). It was added to every callout with the default appearance, and it showed as an empty line when the content already ended with a paragraph. It is now added only when the content does not end with a paragraph. `simple` and `minimal` callouts never got it, so a table at the end left their cell without a last paragraph; they follow the same rule now.
 
 ::: {.callout-note}
 Ends with text.
@@ -60,4 +63,24 @@ Ends with a table inside a list.
 :::
 
 ::: {.callout-note title="Empty callout"}
+:::
+
+::: {.callout-note appearance="simple"}
+Simple ends with text.
+:::
+
+::: {.callout-note appearance="simple"}
+Simple ends with a table.
+
+| A | B |
+|---|---|
+| 1 | 2 |
+:::
+
+::: {.callout-note appearance="minimal"}
+Minimal ends with a table.
+
+| A | B |
+|---|---|
+| 1 | 2 |
 :::

@@ -188,6 +188,12 @@ function calloutDocx(node)
     end
   
     tappend(calloutContents, contents)
+
+    -- a table cell has to end with a paragraph (without content, the title is that paragraph)
+    if #contents > 0 and not _quarto.modules.openxml.endsWithParagraph(contents) then
+      calloutContents:insert(pandoc.RawBlock("openxml", "<w:p/>"))
+    end
+
     tappend(calloutContents, suffix)
   
     local callout = pandoc.Div(calloutContents, pandoc.Attr("", {"docx-callout"}))

@@ -39,7 +39,7 @@ All changes included in 1.12:
 
 ### `docx`
 
-- ([#15394](https://github.com/quarto-dev/quarto-cli/issues/15394)): Fix callouts ending with an empty line when their content already ends with a paragraph. (author: @seragAhmed)
+- ([#15394](https://github.com/quarto-dev/quarto-cli/issues/15394)): Fix callouts ending with an empty line when their content already ends with a paragraph, and `simple` and `minimal` callouts that end with a table producing an invalid document. (author: @seragAhmed)
 
 ### `html`
 
