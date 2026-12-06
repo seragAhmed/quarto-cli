@@ -1,0 +1,17 @@
+---
+_quarto:
+  tests:
+    epub:
+      ensureEpubFileRegexMatches:
+        - path: EPUB/text/ch002.xhtml
+          regexes:
+            - ['<section id="introduction"']
+            - ['epub:type="appendix"']
+        - path: EPUB/text/ch003.xhtml
+          regexes:
+            - ['<section id="extra-material"[^>]*epub:type="appendix"']
+---
+
+# Preface {.unnumbered}
+
+In EPUB output, the chapters listed under `appendices` carry `epub:type="appendix"` on their section. Regular chapters do not.

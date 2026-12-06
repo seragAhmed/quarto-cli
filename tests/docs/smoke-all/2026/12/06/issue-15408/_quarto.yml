@@ -1,0 +1,14 @@
+project:
+  type: book
+
+book:
+  title: "Issue 15408"
+  author: "Norah Jones"
+  chapters:
+    - index.qmd
+    - intro.qmd
+  appendices:
+    - appendix-a.qmd
+
+format:
+  epub: default

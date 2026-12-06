@@ -77,6 +77,10 @@ All changes included in 1.12:
 
 ## Projects
 
+### `book`
+
+- ([#15408](https://github.com/quarto-dev/quarto-cli/issues/15408)): Fix appendix chapters of a book missing `epub:type="appendix"` in `epub` output. (author: @seragAhmed)
+
 ### `website`
 
 - ([#15269](https://github.com/quarto-dev/quarto-cli/pull/15269)): Fix listing `image-alt` values containing quotes or `&` rendering broken or double-escaped alt text. (author: @mcanouil)

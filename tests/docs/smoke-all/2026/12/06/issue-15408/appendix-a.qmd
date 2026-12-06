@@ -1,0 +1,3 @@
+# Extra material
+
+A chapter listed under `appendices`.

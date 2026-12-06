@@ -108,7 +108,7 @@ function book_numbering()
 
           -- mark appendix chapters for epub
           if el.level == 1 and _quarto.format.isEpubOutput() then
-            if file.appendix == true and bookItemType == "chapter" then
+            if currentFileMetadataState().appendix == true and bookItemType == "chapter" then
               el.attr.attributes["epub:type"] = "appendix"
             end
           end
