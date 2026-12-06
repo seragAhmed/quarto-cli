@@ -1,0 +1,22 @@
+---
+title: "include-before-body and include-after-body in docx (#15403)"
+format:
+  docx:
+    include-before-body: before.xml
+    include-after-body: after.xml
+    include-before: '<w:p><w:r><w:t>TEXT-BEFORE</w:t></w:r></w:p>'
+    include-after: '<w:p><w:r><w:t>TEXT-AFTER</w:t></w:r></w:p>'
+_quarto:
+  tests:
+    docx:
+      ensureDocxXpath:
+        -
+          # the included paragraphs are in the document, before and after the body
+          - '//w:body/w:p[.//w:t = "FILE-BEFORE"]/following-sibling::w:p[.//w:t[contains(., "Body text.")]]/following-sibling::w:p[.//w:t = "FILE-AFTER"]'
+          - '//w:body/w:p[.//w:t = "TEXT-BEFORE"]/following-sibling::w:p[.//w:t[contains(., "Body text.")]]/following-sibling::w:p[.//w:t = "TEXT-AFTER"]'
+        - []
+---
+
+Body text.
+
+In `docx`, the content of `include-before-body` and `include-after-body` files, and the text of `include-before` and `include-after`, is OpenXML for the document body. Quarto added it to the metadata as raw `docx` blocks, and Pandoc's docx writer only keeps raw `openxml`, so the content was dropped.

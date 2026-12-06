@@ -37,6 +37,10 @@ All changes included in 1.12:
 - ([#15371](https://github.com/quarto-dev/quarto-cli/issues/15371)): Fix authors written with only a given name being dropped from the title block and JATS output, or getting the given name repeated as the family name in JATS.
 - ([#15378](https://github.com/quarto-dev/quarto-cli/issues/15378)): Fix `cap-location: margin` failing to compile in beamer and being ignored in revealjs and dashboards. Formats without a margin column now place the caption at the bottom and print a warning.
 
+### `docx`
+
+- ([#15403](https://github.com/quarto-dev/quarto-cli/issues/15403)): Fix `include-before-body`, `include-after-body`, `include-before` and `include-after` having no effect. (author: @seragAhmed)
+
 ### `html`
 
 - ([#9606](https://github.com/quarto-dev/quarto-cli/issues/9606)): Fix `format-links` entries written as `{format, text}` adding a second, default link for the same format instead of renaming its link.

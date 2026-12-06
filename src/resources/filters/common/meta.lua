@@ -33,6 +33,9 @@ end
 function addInclude(meta, format, includes, include)
   if _quarto.format.isHtmlOutput() then
     blockFormat = "html"
+  elseif format == "docx" then
+    -- the docx writer only keeps raw openxml
+    blockFormat = "openxml"
   else
     blockFormat = format
   end  
