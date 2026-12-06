@@ -142,6 +142,14 @@ export const previewCommand = new Command()
   )
   // deno-lint-ignore no-explicit-any
   .action(withInputWalkErrorFraming(async (options: any, file?: string, ...args: string[]) => {
+    // show help if requested. the arguments that follow the input are not
+    // parsed by cliffy (they are forwarded to quarto render), so a help flag
+    // can be anywhere in them and would otherwise reach pandoc
+    if (args.includes("--help") || args.includes("-h")) {
+      previewCommand.showHelp();
+      return;
+    }
+
     // one-time initialization of yaml validation modules
     setInitializer(initYamlIntelligenceResourcesFromFilesystem);
     await initState();
@@ -167,12 +175,6 @@ export const previewCommand = new Command()
     file = file || cwd();
     if (!existsSync(file)) {
       throw new Error(`${file} not found`);
-    }
-
-    // show help if requested
-    if (args.length > 0 && args[0] === "--help") {
-      previewCommand.showHelp();
-      return;
     }
 
     // pull out our command line args
