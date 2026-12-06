@@ -98,9 +98,13 @@ function calloutDocx(node)
     _quarto.modules.openxml.removeParagraphPadding(contents)
     tappend(calloutContents, contents)
   
+    -- a table cell has to end with a paragraph
+    if not _quarto.modules.openxml.endsWithParagraph(contents) then
+      calloutContents:insert(pandoc.RawBlock("openxml", "<w:p/>"))
+    end
+
     -- close the table
     local suffix = pandoc.List({pandoc.RawBlock("openxml", [[
-      <w:p/>
       </w:tc>
       </w:tr>
     </w:tbl>

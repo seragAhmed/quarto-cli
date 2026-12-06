@@ -1,0 +1,63 @@
+---
+title: "DOCX callouts end with an empty paragraph only when needed (#15394)"
+format: docx
+_quarto:
+  tests:
+    docx:
+      ensureDocxXpath:
+        -
+          # the body cell of each of these callouts ends with the last paragraph of its content
+          - '//w:tc[w:p//w:t[contains(., "Ends with text.")]]/w:p[not(following-sibling::*)][.//w:t[contains(., "Ends with text.")]]'
+          - '//w:tc[w:p//w:t[contains(., "Ends with a list.")]]/w:p[not(following-sibling::*)][.//w:t[contains(., "last item")]]'
+          - '//w:tc[w:p//w:t[contains(., "Ends with code.")]]/w:p[not(following-sibling::*)][.//w:t[contains(., "last_line")]]'
+          # a table is followed by an empty paragraph
+          - '//w:tc[w:p//w:t[contains(., "Ends with a table.")]][w:tbl]/w:p[not(following-sibling::*)][not(.//w:t)]'
+          - '//w:tc[w:p//w:t[contains(., "Ends with a table inside a list.")]][w:tbl]/w:p[not(following-sibling::*)][not(.//w:t)]'
+          # so is a callout without content
+          - '//w:tr[preceding-sibling::w:tr[1]//w:t[contains(., "Empty callout")]]/w:tc/w:p[not(following-sibling::*)][not(.//w:t)]'
+        -
+          # no table cell ends with a table
+          - '//w:tc/w:tbl[not(following-sibling::*)]'
+---
+
+In `docx`, a callout is a table and its content goes in a table cell. A table cell has to end with a paragraph, so an empty one is added after the content (#6357). It was added to every callout with the default appearance, and it showed as an empty line when the content already ended with a paragraph. It is now added only when the content does not end with a paragraph.
+
+::: {.callout-note}
+Ends with text.
+:::
+
+::: {.callout-note}
+Ends with a list.
+
+- first item
+- last item
+:::
+
+::: {.callout-note}
+Ends with code.
+
+```
+first_line
+last_line
+```
+:::
+
+::: {.callout-note}
+Ends with a table.
+
+| A | B |
+|---|---|
+| 1 | 2 |
+:::
+
+::: {.callout-note}
+Ends with a table inside a list.
+
+- first item
+- | A | B |
+  |---|---|
+  | 1 | 2 |
+:::
+
+::: {.callout-note title="Empty callout"}
+:::
